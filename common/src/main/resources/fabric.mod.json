@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "anarchyhub_connect",
+  "version": "${version}",
+  "name": "AnarchyHub Connect",
+  "description": "Read your AnarchyHub account, clan, roster, applications and notifications without leaving Minecraft. Client-side only; your token is never sent to a Minecraft server.",
+  "authors": [],
+  "contact": {
+    "homepage": "https://anarchyhub.org"
+  },
+  "license": "MIT",
+  "icon": "assets/anarchyhub_connect/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "org.anarchyhub.connect.ClientEntry"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "${supportedRange}",
+    "java": ">=${javaRelease}"
+  }
+}

@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/'; name = 'Fabric' }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'anarchyhub-connect'
+
+// One subproject per build target. Every target compiles the same tree under common/,
+// so adding a version means one line here plus a four-line build script naming its
+// Loom plugin, its Fabric API build and its Java release.
+//
+// The split at 26.1 is forced, not stylistic: Minecraft is obfuscated up to 1.21.11 and
+// unobfuscated from 26.1 onward, and Loom ships a separate plugin for each.
+include 'versions:1.21.4'
+include 'versions:26.2'

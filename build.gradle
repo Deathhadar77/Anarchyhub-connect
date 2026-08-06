@@ -1,0 +1,8 @@
+// The root project builds nothing itself; each target under versions/ applies its own
+// Loom plugin and compiles the shared tree in common/.
+tasks.register('buildAll') {
+    group = 'build'
+    description = 'Builds the mod jar for every supported Minecraft version.'
+    // Only the leaf targets; ':versions' is a container with no build script of its own.
+    dependsOn subprojects.findAll { it.buildFile.exists() }.collect { "${it.path}:build" }
+}

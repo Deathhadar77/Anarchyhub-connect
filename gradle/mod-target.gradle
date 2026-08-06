@@ -1,0 +1,66 @@
+// Shared configuration for every Minecraft target.
+//
+// The per-version script sets minecraftVersion, fabricApiVersion, supportedRange,
+// javaRelease and obfuscated, applies its Loom plugin, then applies this file.
+
+base.archivesName = "anarchyhub-connect-${minecraftVersion}"
+version = "${mod_version}+${minecraftVersion}"
+group = maven_group
+
+repositories {
+    mavenCentral()
+}
+
+// Every target compiles the one shared tree. Anything genuinely version-specific goes in
+// this project's own src/main/java, which Gradle layers on top.
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+    test {
+        java.srcDir rootProject.file('common/src/test/java')
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+
+    if (obfuscated) {
+        // Mojang's own names, so this target reads identically to the unobfuscated ones.
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    } else {
+        // Nothing to remap from 26.1 onward, so the plain configurations are correct and
+        // declaring mappings at all would fail: Mojang no longer publishes them.
+        implementation "net.fabricmc:fabric-loader:${loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    }
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaRelease
+    it.options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // The core package is plain Java with no Minecraft on any code path, so its tests run
+    // here without a game instance.
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+
+processResources {
+    inputs.property 'version', version
+    inputs.property 'supportedRange', supportedRange
+    inputs.property 'javaRelease', javaRelease
+
+    filesMatching('fabric.mod.json') {
+        expand version: version, supportedRange: supportedRange, javaRelease: javaRelease
+    }
+}

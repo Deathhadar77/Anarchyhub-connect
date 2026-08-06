@@ -1,0 +1,14 @@
+// Minecraft 26.2 — unobfuscated era, non-remapping Loom. Requires Java 25.
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+ext {
+    minecraftVersion = '26.2'
+    fabricApiVersion = '0.156.0+26.2'
+    supportedRange = '>=26.1'
+    javaRelease = 25
+    obfuscated = false
+}
+
+apply from: rootProject.file('gradle/mod-target.gradle')
